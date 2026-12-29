@@ -102,7 +102,14 @@ export default function Birthdays({ onBack }) {
     groups[m].push(b)
   })
 
-  const turns = y => new Date().getFullYear() - y
+  const turns = (y, dateStr) => {
+    const [dd, mm] = dateStr.split('.').map(Number)
+    const today = new Date()
+    const thisYear = today.getFullYear()
+    const nextBirthday = new Date(thisYear, mm - 1, dd)
+    const baseAge = thisYear - y
+    return nextBirthday <= today ? baseAge + 1 : baseAge
+  }
 
   return (
     <div className="screen" style={{ position: 'relative' }}>
@@ -133,7 +140,7 @@ export default function Birthdays({ onBack }) {
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ font: '500 15px/1.1 var(--font-sans)', color: 'var(--ink)' }}>{b.name}</div>
                       <div style={{ font: '400 12px/1 var(--font-sans)', color: 'var(--ink-2)', marginTop: 4 }}>
-                        {b.rel}{b.year ? ` · kończy ${turns(b.year)}` : ''}
+                        {b.rel}{b.year ? ` · kończy ${turns(b.year, b.date)}` : ''}
                       </div>
                     </div>
                     <Icon name="edit" size={17} color="var(--ink-3)" />
